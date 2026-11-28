@@ -92,6 +92,10 @@ npm run build          # -> frontend/dist
 [`deploy/nginx.conf`](deploy/nginx.conf) is a TLS-terminating example;
 [`frontend/nginx.conf`](frontend/nginx.conf) is the container config.
 
+For a split deployment — static PWA on **Vercel**, API on **Render** with
+PostGIS and a media disk — follow [`docs/DEPLOY.md`](docs/DEPLOY.md) and the
+[`render.yaml`](render.yaml) blueprint.
+
 ---
 
 ## What is in the box
@@ -318,6 +322,7 @@ Read [`docs/ETHICS.md`](docs/ETHICS.md) and the in-app **Ethics & privacy** page
 - [Ethics and privacy](docs/ETHICS.md)
 - [Data licence and attribution](docs/DATA_LICENSE.md)
 - [Offline and Green mode](docs/OFFLINE.md)
+- [Deployment: Vercel + Render](docs/DEPLOY.md)
 - [Contributing](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md)
 
 ---

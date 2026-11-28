@@ -1,0 +1,70 @@
+# Render Blueprint for the Muzdyq API.
+#
+# Deploy: render.com → New → Blueprint → pick this repository. Render creates
+# the PostGIS database, the Docker web service and a persistent media disk.
+#
+# Before the first deploy, replace the `your-app.vercel.app` placeholders with
+# the real Vercel domain (or drop the disk and use S3 — see docs/DEPLOY.md).
+# Note: Render disks require a paid instance type; on the free plan media lives
+# in ephemeral storage and is lost on every deploy/restart.
+
+databases:
+  - name: muzdyq-db
+    databaseName: muzdyq
+    user: muzdyq
+    plan: basic-256mb
+    postgresMajorVersion: "16"
+    region: frankfurt
+
+services:
+  - type: web
+    name: muzdyq-api
+    runtime: docker
+    plan: starter
+    region: frankfurt
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/health
+    autoDeploy: true
+    disk:
+      name: muzdyq-media
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: muzdyq-db
+          property: connectionString
+      - key: MEDIA_ROOT
+        value: /var/data/media
+      - key: AUTO_CREATE_SCHEMA
+        value: "false"
+      - key: SEED_ON_STARTUP
+        value: "true"
+      # Synthetic, clearly labelled demo photos. Set to "false" once the
+      # catalogue contains real observations.
+      - key: SEED_DEMO
+        value: "true"
+      - key: SEED_REFERENCES
+        value: "true"
+      # Generated once and stored by Render; rotate in the dashboard if leaked.
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: IP_HASH_SALT
+        generateValue: true
+      - key: TRUST_PROXY_HEADERS
+        value: "true"
+      - key: UPLOAD_LIMIT_PER_HOUR
+        value: "40"
+      - key: UPLOAD_LIMIT_PER_MINUTE
+        value: "6"
+      - key: LOG_LEVEL
+        value: INFO
+      # Absolute links in CSV/GeoJSON/ZIP exports. Point these at the public
+      # frontend so exported photo URLs keep working through the Vercel proxy.
+      - key: PUBLIC_BASE_URL
+        value: https://your-app.vercel.app
+      - key: CORS_ORIGINS
+        value: https://your-app.vercel.app

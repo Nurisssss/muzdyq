@@ -30,6 +30,7 @@ English-only.
 - [Ethics and privacy](ETHICS.md)
 - [Data licence and attribution](DATA_LICENSE.md)
 - [Offline use and Green mode](OFFLINE.md)
+- [Deployment: Vercel + Render](DEPLOY.md)
 - [Backend README](../backend/README.md)
 - [Frontend README](../frontend/README.md)
 

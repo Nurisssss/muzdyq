@@ -3,6 +3,12 @@ set -e
 
 echo "Muzdyq backend starting (environment: ${ENVIRONMENT:-development})"
 
+# Alembic owns the schema inside the container, so never let create_all race it.
+export AUTO_CREATE_SCHEMA="${AUTO_CREATE_SCHEMA:-false}"
+
+# Managed hosts such as Render inject PORT; compose leaves it unset (8000).
+APP_PORT="${PORT:-8000}"
+
 # Compose waits for the database healthcheck, but migrations can still race a
 # slow Postgres start. Retry a few times with a clear error.
 attempt=1
@@ -26,6 +32,6 @@ fi
 
 exec uvicorn app.main:app \
   --host 0.0.0.0 \
-  --port 8000 \
+  --port "${APP_PORT}" \
   --workers "${UVICORN_WORKERS:-1}" \
   --proxy-headers
