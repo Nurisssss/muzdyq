@@ -81,3 +81,4 @@ services:
         value: https://muzdyq.vercel.app
       - key: CORS_ORIGINS
         value: https://muzdyq.vercel.app
+

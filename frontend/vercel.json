@@ -7,19 +7,19 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://REPLACE-WITH-YOUR-SERVICE.onrender.com/api/:path*"
+      "destination": "https://muzdyq-api.onrender.com/api/:path*"
     },
     {
       "source": "/docs",
-      "destination": "https://REPLACE-WITH-YOUR-SERVICE.onrender.com/docs"
+      "destination": "https://muzdyq-api.onrender.com/docs"
     },
     {
       "source": "/redoc",
-      "destination": "https://REPLACE-WITH-YOUR-SERVICE.onrender.com/redoc"
+      "destination": "https://muzdyq-api.onrender.com/redoc"
     },
     {
       "source": "/openapi.json",
-      "destination": "https://REPLACE-WITH-YOUR-SERVICE.onrender.com/openapi.json"
+      "destination": "https://muzdyq-api.onrender.com/openapi.json"
     },
     { "source": "/(.*)", "destination": "/index.html" }
   ],
