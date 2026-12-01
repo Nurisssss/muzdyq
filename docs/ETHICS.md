@@ -84,9 +84,10 @@ storage, and neither is published.
   embeds, no third-party fonts.
 - No cookies are set by the application. Preferences (language, theme, green
   mode) live in `localStorage`.
-- The only outbound third-party requests are map tiles (OpenStreetMap /
-  OpenTopoMap), which necessarily reveal the user's IP to the tile server. Green
-  mode reduces tile fetches; offline regions avoid them after download.
+- The only outbound third-party requests are map styles, sprites and vector
+  tiles from OpenFreeMap (OpenStreetMap data), which necessarily reveal the
+  user's IP to the tile server. Green mode reduces tile fetches; offline regions
+  avoid them after download.
 - Server access logs are operational logs, not analytics. They are not joined to
   photos or published.
 

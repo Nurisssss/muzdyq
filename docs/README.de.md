@@ -90,8 +90,8 @@ nötig.
 ## Funktionen
 
 ### Karte und Punkt-Panel
-- MapLibre-Rasterkarte (OpenStreetMap; OpenTopoMap im Detailmodus) mit Markern
-  für Gletscher und Gewässer.
+- MapLibre-Vektorkarte auf OpenFreeMap (OpenStreetMap-Daten): Positron im
+  Grünen Modus, Liberty im Detailmodus, mit Markern für Gletscher und Gewässer.
 - Seitenpanel am Desktop und unteres Panel auf dem Smartphone: Beschreibung,
   Sicherheitshinweise, Koordinaten, Höhe und Warnung zu ungeprüften Daten.
 - Auswahl des Kamerastandpunkts, Referenzfoto und QR-Link für Schilder am Weg.
@@ -247,7 +247,8 @@ docker-compose.yml
 
 - **Code:** MIT — siehe [`LICENSE`](../LICENSE).
 - **Fotos und Metadaten:** CC BY 4.0 — siehe [`DATA_LICENSE.md`](DATA_LICENSE.md).
-- **Kartenkacheln:** © OpenStreetMap-Mitwirkende (ODbL); OpenTopoMap (CC BY-SA).
+- **Kartenkacheln:** Daten © OpenStreetMap-Mitwirkende (ODbL); Kacheln von
+  OpenFreeMap.
 - Demo-Bilder sind synthetisch und zeigen keine realen Beobachtungen.
 
 Muzdyq orientiert sich an **SDG 13 (Klimaschutz)**, **SDG 6.6 (Wasserökosysteme)**

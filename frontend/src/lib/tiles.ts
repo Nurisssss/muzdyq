@@ -1,11 +1,26 @@
-export const TILE_CACHE = 'muzdyq-tiles-v1'
+export const TILE_CACHE = 'muzdyq-tiles-v2'
 
-export const TILE_SOURCES = {
-  green: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-  detailed: 'https://a.tile.opentopomap.org/{z}/{x}/{y}.png',
+/**
+ * OpenFreeMap vector styles. The public instance needs no API key, has no
+ * request quota, and its terms allow small user-triggered offline downloads
+ * (up to 3,000 tiles / 50 MB per download, at most 4 parallel requests).
+ *
+ * Do not switch this back to tile.openstreetmap.org: OSM's tile usage policy
+ * forbids prefetch/offline features and may block the whole app with 403s.
+ */
+export const BASEMAP_STYLES = {
+  green: 'https://tiles.openfreemap.org/styles/positron',
+  detailed: 'https://tiles.openfreemap.org/styles/liberty',
 } as const
 
-export type TileSource = keyof typeof TILE_SOURCES
+export type TileSource = keyof typeof BASEMAP_STYLES
+
+/** TileJSON used by the default OpenFreeMap styles. */
+const FALLBACK_TILEJSON_URL = 'https://tiles.openfreemap.org/backup_planet'
+
+/** Used only if neither the style nor its TileJSON can be read. */
+const DEFAULT_TILE_TEMPLATE =
+  'https://tiles.openfreemap.org/planet/{z}/{x}/{y}.pbf'
 
 export interface GeoBounds {
   west: number
@@ -32,11 +47,37 @@ export function latToTileY(lat: number, zoom: number): number {
   return ((1 - Math.log(Math.tan(radians) + 1 / Math.cos(radians)) / Math.PI) / 2) * n
 }
 
-export function tileUrl(source: TileSource, tile: TileCoord): string {
-  return TILE_SOURCES[source]
+export function tileUrl(template: string, tile: TileCoord): string {
+  return template
     .replace('{z}', String(tile.z))
     .replace('{x}', String(tile.x))
     .replace('{y}', String(tile.y))
+}
+
+interface TileJsonDocument {
+  tiles?: unknown
+}
+
+interface StyleDocument {
+  sprite?: unknown
+  sources?: unknown
+}
+
+function firstTileTemplate(data: TileJsonDocument): string | null {
+  if (!Array.isArray(data.tiles)) return null
+  return data.tiles.find((value): value is string => typeof value === 'string') ?? null
+}
+
+function vectorTileJsonUrl(style: StyleDocument): string | null {
+  if (!style.sources || typeof style.sources !== 'object') return null
+  for (const source of Object.values(style.sources)) {
+    if (!source || typeof source !== 'object') continue
+    const candidate = source as { type?: unknown; url?: unknown }
+    if (candidate.type === 'vector' && typeof candidate.url === 'string') {
+      return candidate.url
+    }
+  }
+  return null
 }
 
 /** Inclusive tile range covering a geographic bounding box at one zoom. */
@@ -97,9 +138,9 @@ export function boundsFromPoints(
 }
 
 export function estimateDownloadBytes(tileCount: number): number {
-  // OpenStreetMap raster tiles are typically 10–40 KB. Keep the estimate high
-  // so contributors on mobile data are not surprised.
-  return tileCount * 28 * 1024
+  // OpenFreeMap vector tiles are typically 30–100 KB depending on density.
+  // Keep the estimate high so contributors on mobile data are not surprised.
+  return tileCount * 40 * 1024
 }
 
 export interface DownloadTilesOptions {
@@ -113,6 +154,57 @@ export interface DownloadTilesResult {
   saved: number
   failed: number
   total: number
+}
+
+async function cacheRequest(cache: Cache, url: string): Promise<void> {
+  if (await cache.match(url)) return
+  const response = await fetch(url, { mode: 'cors', credentials: 'omit' })
+  if (!response.ok) throw new Error(`Resource ${response.status}`)
+  await cache.put(url, response.clone())
+}
+
+async function readTileJson(
+  cache: Cache,
+  url: string,
+): Promise<string | null> {
+  try {
+    const response = await fetch(url, { mode: 'cors', credentials: 'omit' })
+    if (!response.ok) return null
+    const data = (await response.clone().json()) as TileJsonDocument
+    await cache.put(url, response)
+    return firstTileTemplate(data)
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Cache the style, sprite and TileJSON so a reload works offline, and return the
+ * exact versioned tile template the style will request. Glyphs are left to the
+ * service worker, which caches them as labels are first rendered.
+ */
+async function prefetchStyle(cache: Cache, styleUrl: string): Promise<string> {
+  let tileJsonUrl = FALLBACK_TILEJSON_URL
+  try {
+    const response = await fetch(styleUrl, { mode: 'cors', credentials: 'omit' })
+    if (response.ok) {
+      const style = (await response.clone().json()) as StyleDocument
+      await cache.put(styleUrl, response)
+      tileJsonUrl = vectorTileJsonUrl(style) ?? tileJsonUrl
+      if (typeof style.sprite === 'string') {
+        const sprite = style.sprite
+        await Promise.allSettled(
+          ['', '@2x'].flatMap((density) => [
+            cacheRequest(cache, `${sprite}${density}.json`),
+            cacheRequest(cache, `${sprite}${density}.png`),
+          ]),
+        )
+      }
+    }
+  } catch {
+    // Fall through to the default TileJSON.
+  }
+  return (await readTileJson(cache, tileJsonUrl)) ?? DEFAULT_TILE_TEMPLATE
 }
 
 /**
@@ -130,7 +222,9 @@ export async function downloadTiles(
   const tiles = tilesForBounds(bounds, zooms)
   const source = options.source ?? 'green'
   const cache = await caches.open(TILE_CACHE)
-  const concurrency = options.concurrency ?? 4
+  // OpenFreeMap asks for at most four parallel requests per download.
+  const concurrency = Math.min(options.concurrency ?? 4, 4)
+  const template = await prefetchStyle(cache, BASEMAP_STYLES[source])
 
   let done = 0
   let saved = 0
@@ -145,7 +239,7 @@ export async function downloadTiles(
       cursor += 1
       if (!tile) break
       if (options.signal?.aborted) return
-      const url = tileUrl(source, tile)
+      const url = tileUrl(template, tile)
       try {
         const cached = await cache.match(url)
         if (!cached) {

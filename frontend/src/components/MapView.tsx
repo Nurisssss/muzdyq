@@ -7,7 +7,6 @@ import {
   NavigationControl,
   ScaleControl,
   setWorkerUrl,
-  type StyleSpecification,
 } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url'
 import { useEffect, useRef, useState } from 'react'
@@ -21,7 +20,7 @@ setWorkerUrl(workerUrl)
 
 import { useSettings } from '../context/SettingsContext'
 import { localized } from '../lib/format'
-import { TILE_SOURCES } from '../lib/tiles'
+import { BASEMAP_STYLES } from '../lib/tiles'
 import type { MonitoringPoint } from '../lib/types'
 
 const GLACIER_ICON =
@@ -29,36 +28,8 @@ const GLACIER_ICON =
 const WATER_ICON =
   '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 9c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/><path d="M3 15c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/></svg>'
 
-function buildStyle(greenMode: boolean): StyleSpecification {
-  const source = greenMode ? TILE_SOURCES.green : TILE_SOURCES.detailed
-  const attribution = greenMode
-    ? '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> contributors'
-    : '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a> contributors, <a href="https://opentopomap.org" target="_blank" rel="noreferrer">OpenTopoMap</a> (CC-BY-SA)'
-  return {
-    version: 8,
-    sources: {
-      basemap: {
-        type: 'raster',
-        tiles: [source],
-        tileSize: 256,
-        maxzoom: 17,
-        attribution,
-      },
-    },
-    layers: [
-      {
-        id: 'background',
-        type: 'background',
-        paint: { 'background-color': '#eaf2ef' },
-      },
-      {
-        id: 'basemap',
-        type: 'raster',
-        source: 'basemap',
-        paint: { 'raster-opacity': greenMode ? 0.9 : 1 },
-      },
-    ],
-  }
+function basemapStyle(greenMode: boolean): string {
+  return greenMode ? BASEMAP_STYLES.green : BASEMAP_STYLES.detailed
 }
 
 export interface MapViewProps {
@@ -86,7 +57,7 @@ export function MapView({ points, selectedSlug, onSelect, greenMode }: MapViewPr
 
     const map = new MapLibreMap({
       container: container.current,
-      style: buildStyle(greenMode),
+      style: basemapStyle(greenMode),
       center: [77.09, 43.04],
       zoom: 10.2,
       minZoom: 7,
@@ -119,7 +90,7 @@ export function MapView({ points, selectedSlug, onSelect, greenMode }: MapViewPr
   useEffect(() => {
     const map = mapRef.current
     if (!map || !ready) return
-    map.setStyle(buildStyle(greenMode), { diff: false })
+    map.setStyle(basemapStyle(greenMode), { diff: false })
   }, [greenMode, ready])
 
   useEffect(() => {

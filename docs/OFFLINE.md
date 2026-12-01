@@ -81,19 +81,27 @@ the app is open; reopening the app triggers a sync.
 
 ## Map tiles and the offline region
 
-The map is intentionally not preloaded wholesale. **Green mode (default on)**
-uses lighter OpenStreetMap tiles and avoids autoplay or heavy layers. Detailed
-mode switches to OpenTopoMap, which is slower and heavier.
+The map uses **OpenFreeMap** vector tiles (OpenStreetMap data) and is
+intentionally not preloaded wholesale. **Green mode (default on)** uses the
+light Positron style and avoids autoplay or heavy layers. Detailed mode switches
+to the Liberty style, which is denser and downloads more data.
 
-On the home page, **Download offline map** prefetches tiles for the bounding box
-of all points at zooms 10–13. The size estimate is shown before downloading; the
-download is capped (see `frontend/src/lib/tiles.ts`) and progress is displayed.
+The app does **not** use `tile.openstreetmap.org`: OSM's tile usage policy
+forbids prefetch and offline features, and requests that break it are answered
+with 403 "Access blocked" tiles. OpenFreeMap has no API key or request quota and
+permits user-triggered offline downloads of up to 3,000 tiles / 50 MB with at
+most four parallel requests.
+
+On the home page, **Download offline map** prefetches the style, sprite and
+vector tiles for the bounding box of all points at zooms 10–13. The size
+estimate is shown before downloading; the download is capped at 800 tiles (see
+`frontend/src/lib/tiles.ts`), uses four parallel requests and displays progress.
 
 What this gives you:
 
 - a usable overview of the Ile Alatau and the seeded points;
 - enough detail to orient at trailheads and junctions;
-- caching of tiles you pan over while online.
+- caching of styles, tiles and labels you pan over while online.
 
 What it does **not** give you:
 
@@ -101,9 +109,8 @@ What it does **not** give you:
 - guarantee against eviction (browser storage quotas apply);
 - any offline availability for points you never opened.
 
-Tile servers still see requests when you are online. Their terms apply:
-© OpenStreetMap contributors (ODbL), © OpenTopoMap (CC BY-SA). Heavy automated
-downloading is not permitted; the in-app limit is deliberately modest.
+Map data is © OpenStreetMap contributors (ODbL); tiles are served by
+OpenFreeMap. Keep the attribution visible when reusing the cache.
 
 ---
 
@@ -116,7 +123,7 @@ downloading is not permitted; the in-app limit is deliberately modest.
 | App shell | Network-first, fallback to `/` | — |
 | Read API (`/api/points…`) | Network-first, cached fallback | — |
 | Media (`/api/photos/*/file|thumb`, references) | Cache-first | ~900 entries |
-| Map tiles | Cache-first | ~1600 entries |
+| Map styles, sprites and vector tiles | Cache-first | ~1600 entries |
 | Static assets (`/assets`, icons, manifest) | Cache-first | ~400 entries |
 
 Old caches are removed on activation. The worker is registered only in

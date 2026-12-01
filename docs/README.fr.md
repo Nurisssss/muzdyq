@@ -89,8 +89,9 @@ nécessaire.
 ## Fonctionnalités
 
 ### Carte et panneau de point
-- Carte raster MapLibre (OpenStreetMap ; OpenTopoMap en mode détaillé) avec
-  marqueurs de glaciers et de plans d'eau.
+- Carte vectorielle MapLibre sur OpenFreeMap (données OpenStreetMap) : style
+  Positron en mode vert et Liberty en mode détaillé, avec marqueurs de glaciers
+  et de plans d'eau.
 - Panneau latéral sur ordinateur et panneau inférieur sur mobile : description,
   consignes de sécurité, coordonnées, altitude et avertissement sur les données
   non vérifiées.
@@ -247,8 +248,8 @@ docker-compose.yml
 
 - **Code :** MIT — voir [`LICENSE`](../LICENSE).
 - **Photos et métadonnées :** CC BY 4.0 — voir [`DATA_LICENSE.md`](DATA_LICENSE.md).
-- **Tuiles cartographiques :** © contributeurs OpenStreetMap (ODbL) ;
-  OpenTopoMap (CC BY-SA).
+- **Tuiles cartographiques :** données © contributeurs OpenStreetMap (ODbL) ;
+  tuiles par OpenFreeMap.
 - Les images de démonstration sont synthétiques et ne représentent pas des
   observations réelles.
 

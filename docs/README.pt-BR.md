@@ -88,8 +88,9 @@ API.
 ## Recursos
 
 ### Mapa e painel do ponto
-- Mapa raster MapLibre (OpenStreetMap; OpenTopoMap no modo detalhado) com marcadores
-  de geleiras e corpos d'água.
+- Mapa vetorial MapLibre sobre OpenFreeMap (dados do OpenStreetMap): estilo
+  Positron no modo verde e Liberty no modo detalhado, com marcadores de geleiras
+  e corpos d'água.
 - Painel lateral no desktop e painel inferior no celular: descrição, orientações
   de segurança, coordenadas, altitude e aviso de dados não verificados.
 - Seleção do ponto de vista, foto de referência e link QR para placas na trilha.
@@ -241,8 +242,8 @@ docker-compose.yml
 
 - **Código:** MIT — veja [`LICENSE`](../LICENSE).
 - **Fotos e metadados:** CC BY 4.0 — veja [`DATA_LICENSE.md`](DATA_LICENSE.md).
-- **Tiles do mapa:** © colaboradores do OpenStreetMap (ODbL); OpenTopoMap
-  (CC BY-SA).
+- **Tiles do mapa:** dados © colaboradores do OpenStreetMap (ODbL); tiles por
+  OpenFreeMap.
 - As imagens de demonstração são sintéticas e não representam observações reais.
 
 O Muzdyq está alinhado ao **ODS 13 (ação climática)**, ao **ODS 6.6 (ecossistemas

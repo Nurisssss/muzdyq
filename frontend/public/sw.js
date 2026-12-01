@@ -6,18 +6,11 @@ const SHELL_CACHE = `muzdyq-shell-${VERSION}`
 const RUNTIME_CACHE = `muzdyq-runtime-${VERSION}`
 const API_CACHE = `muzdyq-api-${VERSION}`
 const MEDIA_CACHE = `muzdyq-media-${VERSION}`
-const TILE_CACHE = 'muzdyq-tiles-v1'
+const TILE_CACHE = 'muzdyq-tiles-v2'
 const KEEP_CACHES = new Set([SHELL_CACHE, RUNTIME_CACHE, API_CACHE, MEDIA_CACHE, TILE_CACHE])
-const TILE_HOSTS = new Set([
-  'tile.openstreetmap.org',
-  'a.tile.openstreetmap.org',
-  'b.tile.openstreetmap.org',
-  'c.tile.openstreetmap.org',
-  'tile.opentopomap.org',
-  'a.tile.opentopomap.org',
-  'b.tile.opentopomap.org',
-  'c.tile.opentopomap.org',
-])
+// OpenFreeMap serves the styles, sprites, glyphs and vector tiles from one host.
+// It allows direct client access and small user-triggered offline downloads.
+const TILE_HOSTS = new Set(['tiles.openfreemap.org'])
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

@@ -43,8 +43,8 @@ describe('slippy map tile maths', () => {
   })
 
   it('fills a tile template', () => {
-    expect(tileUrl('green', { z: 10, x: 3, y: 4 })).toBe(
-      'https://tile.openstreetmap.org/10/3/4.png',
+    expect(tileUrl('https://example.test/{z}/{x}/{y}.pbf', { z: 10, x: 3, y: 4 })).toBe(
+      'https://example.test/10/3/4.pbf',
     )
   })
 

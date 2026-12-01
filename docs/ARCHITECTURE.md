@@ -12,7 +12,7 @@ flowchart TD
     API --> MV[("Media volume")]
     UI -. "queued uploads" .-> Q[("IndexedDB")]
     UI -. "cached shell, API, media" .-> SW["Service worker"]
-    SW -. "cache-first tiles" .-> OSM["OSM / OpenTopoMap"]
+    SW -. "cache-first styles and tiles" .-> TILES["OpenFreeMap"]
 ```
 
 The browser owns the capture pipeline, the IndexedDB upload queue and the
@@ -27,7 +27,7 @@ image processing, persistence and exports.
 | Routing | React Router 7: `/`, `/about`, `/data`, `/ethics`, `/contribute`, `/queue`, `/p/:slug/:viewpointId` |
 | Server state | TanStack Query (60 s stale time for points, lazy photo pages) |
 | i18n | react-i18next; `en`, `ru`, `kk`; Ant Design locale packs; detector + explicit switcher |
-| Map | MapLibre GL v6 with raster OSM (green mode) or OpenTopoMap (detailed), worker URL injected via Vite `?url` |
+| Map | MapLibre GL v6 with OpenFreeMap vector styles (Positron in green mode, Liberty in detailed), worker URL injected via Vite `?url` |
 | Capture | `getUserMedia` with file fallback; canvas resize to 1600 px at quality 0.75; native `FaceDetector` pixelation when available |
 | Offline | IndexedDB queue (`idb`), service worker caches, Background Sync, exponential backoff with jitter |
 | Theming | Ant Design `ConfigProvider` tokens + CSS variables; persisted light/dark/green preferences |
@@ -41,7 +41,8 @@ Key modules:
 - `src/lib/queue.ts` — IndexedDB store, event notifications, atomic state moves.
 - `src/lib/sync.ts` — retry eligibility, 5 s → 30 min capped backoff, sync lock,
   online/visibility/timer triggers and `registration.sync.register`.
-- `src/lib/tiles.ts` — slippy-map maths and bounded tile prefetch.
+- `src/lib/tiles.ts` — slippy-map maths, OpenFreeMap style/tile URLs and bounded
+  offline prefetch.
 - `public/sw.js` — network-first app shell and read API, cache-first media and
   tiles, cache trimming, no caching of exports or uploads.
 

@@ -66,7 +66,8 @@ does not access other people's data.
 - Best-effort face blur missing a face in a specific photo — report the photo
   for takedown instead; blur is explicitly not a guarantee.
 - Self-XSS, social engineering of maintainers, or physical attacks.
-- Vulnerabilities in third-party map tile servers or the demo tile providers.
+- Vulnerabilities in the third-party map tile service (OpenFreeMap) or the demo
+  tile providers.
 - Reports generated solely by automated scanners without a plausible impact.
 - Denial of service through very large but within-limit exports on an
   unhardened public deployment.

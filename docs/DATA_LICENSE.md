@@ -9,8 +9,8 @@ Muzdyq separates the licence of the **software** from the licence of the
 | Published photographs (including thumbnails) | **CC BY 4.0** | <https://creativecommons.org/licenses/by/4.0/> |
 | Photo metadata and exports (CSV, GeoJSON, JSON, ZIP contents) | **CC BY 4.0** | same |
 | Seeded demo photographs and reference frames | **CC BY 4.0** (synthetic, see below) | same |
-| Map tiles from OpenStreetMap | **ODbL 1.0** | © OpenStreetMap contributors |
-| Map tiles from OpenTopoMap | **CC BY-SA 3.0** | © OpenTopoMap contributors |
+| Map data from OpenStreetMap | **ODbL 1.0** | © OpenStreetMap contributors |
+| Vector tiles and styles from OpenFreeMap | **ODbL 1.0** (OpenStreetMap data) | © OpenFreeMap, © OpenMapTiles, © OpenStreetMap contributors |
 
 CC BY 4.0 is a human- and machine-readable licence that allows sharing and
 adaptation for any purpose, including commercially, provided attribution is

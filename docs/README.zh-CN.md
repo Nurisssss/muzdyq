@@ -72,7 +72,7 @@ npm run dev
 ## 功能
 
 ### 地图与监测点面板
-- MapLibre 栅格地图（OpenStreetMap；详细模式使用 OpenTopoMap），显示冰川和水体标记。
+- 基于 OpenFreeMap 的 MapLibre 矢量地图（OpenStreetMap 数据）：绿色模式使用 Positron，详细模式使用 Liberty，并显示冰川和水体标记。
 - 桌面端侧边抽屉 / 移动端底部面板：描述、安全提示、坐标、海拔和未核实坐标警告。
 - 拍摄视角选择、参考照片，以及用于步道标牌的 QR 深链接。
 - 年份筛选、前后对比滑块、客户端延时播放和图库。
@@ -209,7 +209,7 @@ docker-compose.yml
 
 - **代码：** MIT — 见 [`LICENSE`](../LICENSE)。
 - **照片与元数据：** CC BY 4.0 — 见 [`DATA_LICENSE.md`](DATA_LICENSE.md)。
-- **地图瓦片：** © OpenStreetMap 贡献者（ODbL）；OpenTopoMap（CC BY-SA）。
+- **地图瓦片：** 数据 © OpenStreetMap 贡献者（ODbL）；瓦片由 OpenFreeMap 提供。
 - 演示图像为合成内容，不代表真实观测。
 
 Muzdyq 与 **联合国可持续发展目标 13（气候行动）**、**目标 6.6（水相关生态系统）** 以及数字公共产品原则保持一致：开放许可、开放数据、默认隐私保护和无供应商锁定。

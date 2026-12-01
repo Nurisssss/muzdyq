@@ -88,8 +88,9 @@ Abre <http://127.0.0.1:5173>. Vite redirige `/api`, `/media`, `/docs` y
 ## Funciones
 
 ### Mapa y panel del punto
-- Mapa ráster MapLibre (OpenStreetMap; OpenTopoMap en modo detallado) con marcadores
-  de glaciares y cuerpos de agua.
+- Mapa vectorial MapLibre sobre OpenFreeMap (datos de OpenStreetMap): estilo
+  Positron en modo verde y Liberty en modo detallado, con marcadores de glaciares
+  y cuerpos de agua.
 - Panel lateral en escritorio y panel inferior en móvil: descripción, aviso de
   seguridad, coordenadas, altitud y advertencia de coordenadas no verificadas.
 - Selector de mirador, foto de referencia y enlace QR para carteles en el sendero.
@@ -242,8 +243,8 @@ docker-compose.yml
 
 - **Código:** MIT — véase [`LICENSE`](../LICENSE).
 - **Fotos y metadatos:** CC BY 4.0 — véase [`DATA_LICENSE.md`](DATA_LICENSE.md).
-- **Teselas del mapa:** © colaboradores de OpenStreetMap (ODbL);
-  OpenTopoMap (CC BY-SA).
+- **Teselas del mapa:** datos © colaboradores de OpenStreetMap (ODbL);
+  teselas de OpenFreeMap.
 - Las imágenes de demostración son sintéticas y no representan observaciones reales.
 
 Muzdyq se alinea con el **ODS 13 (acción por el clima)**, el **ODS 6.6
