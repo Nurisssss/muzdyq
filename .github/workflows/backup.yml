@@ -1,0 +1,56 @@
+name: Supabase backup
+
+# Daily logical backup of the Supabase database. Supabase Free has no
+# automatic backups, so keep a short artifact history here.
+#
+# Repository setup:
+#   Settings → Secrets and variables → Actions → Secrets
+#   SUPABASE_DB_URL = postgresql://postgres.<ref>:<password>@<pooler-host>:5432/postgres?sslmode=require
+#
+# Use the session pooler (port 5432). The direct db.<ref>.supabase.co host is
+# IPv6-only and GitHub-hosted runners do not support IPv6.
+#
+# The dump contains metadata only; photos live in Supabase Storage. See
+# docs/DEPLOY.md for an optional object-storage mirror.
+
+on:
+  schedule:
+    - cron: "41 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dump:
+    name: pg_dump
+    runs-on: ubuntu-latest
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+    steps:
+      - name: Check configuration
+        if: ${{ env.SUPABASE_DB_URL == '' }}
+        run: echo "::warning::SUPABASE_DB_URL is not set; skipping backup."
+
+      - name: Dump database
+        if: ${{ env.SUPABASE_DB_URL != '' }}
+        run: |
+          set -euo pipefail
+          mkdir -p backup
+          # pg_dump 17 can read older Supabase servers; the client runs in a
+          # container so the runner does not need a matching psql install.
+          docker run --rm \
+            -v "$PWD/backup:/backup" \
+            -e SUPABASE_DB_URL \
+            postgres:17 \
+            sh -c 'pg_dump "$SUPABASE_DB_URL" --no-owner --no-privileges --format=custom --file=/backup/muzdyq.dump'
+          ls -lh backup
+
+      - name: Upload artifact
+        if: ${{ env.SUPABASE_DB_URL != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: muzdyq-db-${{ github.run_id }}
+          path: backup/muzdyq.dump
+          retention-days: 14
+          if-no-files-found: error

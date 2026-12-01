@@ -6,6 +6,8 @@
 .env
 .env.*
 !.env.example
+# Render credentials for scripts/render_bootstrap.py (already matched above)
+.env.render
 *.pem
 *.key
 !backend/app/assets/*.onnx

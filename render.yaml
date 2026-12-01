@@ -1,44 +1,54 @@
-# Render Blueprint for the Muzdyq API.
+# Render Blueprint for the Muzdyq API, with Supabase for Postgres + Storage.
 #
-# Deploy: render.com → New → Blueprint → pick this repository. Render creates
-# the PostGIS database, the Docker web service and a persistent media disk.
+# Before deploying, create a Supabase project and:
+#   1. enable the `postgis` extension (Database → Extensions);
+#   2. create a private storage bucket, e.g. `muzdyq-media`;
+#   3. generate S3 access keys (Storage → S3 Configuration).
+# Then either fill the `sync: false` variables in the Render dashboard, or run
+# `python3 scripts/render_bootstrap.py` to create the service through the API.
+# Full walkthrough: docs/DEPLOY.md.
 #
-# Before the first deploy, replace the `your-app.vercel.app` placeholders with
-# the real Vercel domain (or drop the disk and use S3 — see docs/DEPLOY.md).
-# Note: Render disks require a paid instance type; on the free plan media lives
-# in ephemeral storage and is lost on every deploy/restart.
-
-databases:
-  - name: muzdyq-db
-    databaseName: muzdyq
-    user: muzdyq
-    plan: basic-256mb
-    postgresMajorVersion: "16"
-    region: frankfurt
+# The service needs no disk: photos live in Supabase Storage, the database in
+# Supabase Postgres. Free Render instances sleep after 15 minutes of inactivity;
+# switch `plan` to `starter` for an always-on public deployment.
 
 services:
   - type: web
     name: muzdyq-api
     runtime: docker
-    plan: starter
+    plan: free
     region: frankfurt
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
     healthCheckPath: /api/health
     autoDeploy: true
-    disk:
-      name: muzdyq-media
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: ENVIRONMENT
         value: production
+      # Supabase → Connect → Session pooler (port 5432, IPv4).
+      # postgres:// and postgresql:// URLs are normalised to psycopg 3.
       - key: DATABASE_URL
-        fromDatabase:
-          name: muzdyq-db
-          property: connectionString
+        sync: false
+      - key: STORAGE_BACKEND
+        value: s3
+      - key: S3_BUCKET
+        value: muzdyq-media
+      - key: S3_PREFIX
+        value: muzdyq/
+      - key: S3_FORCE_PATH_STYLE
+        value: "true"
+      # Supabase → Storage → S3 Configuration.
+      - key: S3_ENDPOINT_URL
+        sync: false
+      - key: S3_REGION
+        sync: false
+      - key: S3_ACCESS_KEY_ID
+        sync: false
+      - key: S3_SECRET_ACCESS_KEY
+        sync: false
+      # Local scratch space is still used for temporary files; keep it small.
       - key: MEDIA_ROOT
-        value: /var/data/media
+        value: /tmp/muzdyq-media
       - key: AUTO_CREATE_SCHEMA
         value: "false"
       - key: SEED_ON_STARTUP
@@ -65,6 +75,6 @@ services:
       # Absolute links in CSV/GeoJSON/ZIP exports. Point these at the public
       # frontend so exported photo URLs keep working through the Vercel proxy.
       - key: PUBLIC_BASE_URL
-        value: https://your-app.vercel.app
+        value: https://muzdyq.vercel.app
       - key: CORS_ORIGINS
-        value: https://your-app.vercel.app
+        value: https://muzdyq.vercel.app

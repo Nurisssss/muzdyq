@@ -92,17 +92,30 @@ npm run build          # -> frontend/dist
 [`deploy/nginx.conf`](deploy/nginx.conf) is a TLS-terminating example;
 [`frontend/nginx.conf`](frontend/nginx.conf) is the container config.
 
-For a split deployment — static PWA on **Vercel**, API on **Render** with
-PostGIS and a media disk — follow [`docs/DEPLOY.md`](docs/DEPLOY.md) and the
-[`render.yaml`](render.yaml) blueprint.
+For a split deployment — static PWA on **Vercel**, API on **Render**, Postgres
+and media in **Supabase** — follow [`docs/DEPLOY.md`](docs/DEPLOY.md), the
+[`render.yaml`](render.yaml) blueprint and the
+[`deploy/production.env.example`](deploy/production.env.example) checklist.
+
+```bash
+cp deploy/production.env.example .env.render   # gitignored
+$EDITOR .env.render
+python3 scripts/render_bootstrap.py --dry-run  # masked preview
+python3 scripts/render_bootstrap.py --wait --patch-vercel --github --health
+```
+
+[`scripts/render_bootstrap.py`](scripts/render_bootstrap.py) creates the Render
+service through the API from `render.yaml`, so no values need to be typed into
+the dashboard (only the API key is created there).
 
 ---
 
 ## What is in the box
 
 ### Map and point panel
-- MapLibre raster map (OpenStreetMap, optional OpenTopoMap in detailed mode)
-  with glacier/water markers and a bounds fit to the seeded points.
+- MapLibre vector map on OpenFreeMap (OpenStreetMap data): a light Positron
+  style in green mode and a detailed Liberty style otherwise, with
+  glacier/water markers and a bounds fit to the seeded points.
 - Desktop side drawer / mobile bottom sheet with description, safety note,
   coordinates, elevation and unverified-coordinate warning.
 - Viewpoint selector with reference photo and a QR deep link for trailhead stands.
@@ -117,8 +130,8 @@ PostGIS and a media disk — follow [`docs/DEPLOY.md`](docs/DEPLOY.md) and the
   best-effort browser face pixelation, and thumbnail generation.
 - IndexedDB upload queue with UUID idempotency, exponential backoff, manual retry
   and Background Sync where supported.
-- Green mode on by default: lighter tiles, no autoplay, downloadable tile region
-  for offline use, and no analytics.
+- Green mode on by default: a lighter vector style, no autoplay, a downloadable
+  map region for offline use, and no analytics.
 
 ### Backend
 - Anonymous uploads; no accounts, no contributor identities.
@@ -144,7 +157,7 @@ flowchart TD
     NG --> API["FastAPI<br/>no accounts"]
     API --> DB[("PostgreSQL + PostGIS")]
     API --> MEDIA[("Media volume")]
-    PWA -. "map tiles" .-> TILES["OSM / OpenTopoMap"]
+    PWA -. "vector map tiles" .-> TILES["OpenFreeMap"]
 ```
 
 The browser owns the offline queue (IndexedDB) and the service-worker caches;
@@ -272,7 +285,8 @@ Copy [`.env.example`](.env.example) to `.env`. The most important settings:
 | `UPLOAD_LIMIT_PER_MINUTE` | `6` | Burst protection |
 | `PUBLIC_BASE_URL` | empty | Absolute URLs in exports |
 | `CORS_ORIGINS` | localhost origins | Only needed for split hosting |
-| `STORAGE_BACKEND` | `local` | `s3` enables S3-compatible storage |
+| `STORAGE_BACKEND` | `local` | `s3` enables S3-compatible storage (Supabase, R2, MinIO) |
+| `S3_*` | empty | Bucket, endpoint, region and keys when using `s3` |
 
 ---
 
@@ -306,7 +320,7 @@ Read [`docs/ETHICS.md`](docs/ETHICS.md) and the in-app **Ethics & privacy** page
   required before publishing a photo.
 - **Moderation is token-based and minimal.** A real deployment needs a named
   steward, a response window and an appeals process.
-- **Green mode is a compromise.** The map still loads lightweight OSM tiles; the
+- **Green mode is a compromise.** The map still loads a light vector style; the
   detailed basemap is opt-in, and offline regions are capped.
 - **Bundle size.** Ant Design (~390 kB gzip) and MapLibre (~296 kB gzip) are the
   largest chunks; further route-level splitting is possible but not required for
@@ -331,7 +345,7 @@ Read [`docs/ETHICS.md`](docs/ETHICS.md) and the in-app **Ethics & privacy** page
 
 - **Code:** MIT — see [LICENSE](LICENSE).
 - **Photographs and metadata:** CC BY 4.0 — see [docs/DATA_LICENSE.md](docs/DATA_LICENSE.md).
-- **Map tiles:** © OpenStreetMap contributors (ODbL); OpenTopoMap (CC BY-SA).
+- **Map tiles:** data © OpenStreetMap contributors (ODbL); tiles by OpenFreeMap.
 - **Demo imagery:** generated for this project; no real observation is depicted.
 
 Muzdyq is aligned with **SDG 13 (Climate Action)**, **SDG 6.6 (water-related

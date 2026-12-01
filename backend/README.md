@@ -69,7 +69,7 @@ All settings come from environment variables or `backend/.env`; see
 | `SEED_ON_STARTUP`, `SEED_DEMO` | Development seeding |
 | `MAX_UPLOAD_BYTES` | Upload limit (default 15 MB) |
 | `UPLOAD_LIMIT_PER_MINUTE`, `UPLOAD_LIMIT_PER_HOUR` | Rate limits |
-| `STORAGE_BACKEND` | `local` (default) or `s3` |
+| `STORAGE_BACKEND` | `local` (default) or `s3` (Supabase Storage, R2, MinIO) |
 
 ## Layout
 

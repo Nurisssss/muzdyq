@@ -53,6 +53,9 @@ class Settings(BaseSettings):
     s3_region: str = "us-east-1"
     s3_access_key_id: str = ""
     s3_secret_access_key: str = ""
+    # Supabase Storage, R2 and MinIO all expect path-style requests; AWS S3
+    # accepts them too, so this is a safe default.
+    s3_force_path_style: bool = True
 
     log_level: str = "INFO"
 
