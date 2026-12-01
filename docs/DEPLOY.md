@@ -41,7 +41,9 @@ Storage is the free alternative described below.
 ## 1. Supabase project
 
 1. Create a project at <https://supabase.com/dashboard>. Pick the region
-   closest to the Render service (e.g. Frankfurt for `eu-central-1`).
+   closest to the Render service: every query crosses that link. This
+   deployment uses `ap-southeast-2` (Sydney) with Render in `singapore`;
+   `eu-central-1` pairs with `frankfurt`.
 2. Save the database password.
 3. **Enable PostGIS**: Database → Extensions → search `postgis` → enable.
    (The first migration also runs `CREATE EXTENSION IF NOT EXISTS postgis`;
@@ -60,7 +62,7 @@ Storage is the free alternative described below.
    ```
 
    `<pooler-host>` is shown in the dashboard (for example
-   `aws-0-eu-central-1.pooler.supabase.com`; newer projects may use `aws-1-…`).
+   `aws-0-ap-southeast-2.pooler.supabase.com`; some projects use `aws-1-…`).
    Always copy the exact host from Connect — do not guess it.
 
    Use the session pooler (IPv4), not the transaction pooler on `6543`:
@@ -153,7 +155,7 @@ idempotently.
 | `STORAGE_BACKEND` | `s3` | Switches from local disk to Supabase Storage |
 | `S3_BUCKET` | `muzdyq-media` | Must already exist |
 | `S3_ENDPOINT_URL` | `https://<ref>.storage.supabase.co/storage/v1/s3` | From S3 Configuration |
-| `S3_REGION` | project region | e.g. `eu-central-1` |
+| `S3_REGION` | project region | e.g. `ap-southeast-2` |
 | `S3_ACCESS_KEY_ID` / `S3_SECRET_ACCESS_KEY` | generated pair | Treat as secrets |
 | `S3_PREFIX` | `muzdyq/` | Optional key prefix inside the bucket |
 | `S3_FORCE_PATH_STYLE` | `true` | Required by Supabase |

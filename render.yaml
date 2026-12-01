@@ -8,6 +8,9 @@
 # `python3 scripts/render_bootstrap.py` to create the service through the API.
 # Full walkthrough: docs/DEPLOY.md.
 #
+# Pick the region closest to the Supabase project: every database query
+# crosses that link (singapore is closest to ap-southeast-2 / Sydney).
+#
 # The service needs no disk: photos live in Supabase Storage, the database in
 # Supabase Postgres. Free Render instances sleep after 15 minutes of inactivity;
 # switch `plan` to `starter` for an always-on public deployment.
@@ -17,7 +20,7 @@ services:
     name: muzdyq-api
     runtime: docker
     plan: free
-    region: frankfurt
+    region: singapore
     dockerfilePath: ./backend/Dockerfile
     dockerContext: ./backend
     healthCheckPath: /api/health

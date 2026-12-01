@@ -321,7 +321,7 @@ def service_payload(
         "serviceDetails": {
             "runtime": "docker",
             "plan": settings.get("RENDER_PLAN") or blueprint.get("plan", "free"),
-            "region": settings.get("RENDER_REGION") or blueprint.get("region", "frankfurt"),
+            "region": settings.get("RENDER_REGION") or blueprint.get("region", "singapore"),
             "healthCheckPath": settings.get("RENDER_HEALTH_PATH")
             or blueprint.get("health_check_path", "/api/health"),
             "envSpecificDetails": {
