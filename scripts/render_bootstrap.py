@@ -226,10 +226,22 @@ class RenderAPI:
         result = self._request("GET", f"/services/{service_id}/deploys/{deploy_id}")
         return str(result["status"])  # type: ignore[index]
 
+    def latest_deploy(self, service_id: str) -> str:
+        """The create call sometimes returns no deployId; ask for the newest one."""
+        result = self._request("GET", f"/services/{service_id}/deploys?limit=1") or []
+        return str(result[0]["deploy"]["id"])  # type: ignore[index]
+
 
 # --------------------------------------------------------------------------
 # planning
 # --------------------------------------------------------------------------
+
+
+def _details_url(service: dict[str, object]) -> str:
+    """The public https URL Render reports for a web service."""
+    details = service.get("serviceDetails")
+    url = details.get("url") if isinstance(details, dict) else None
+    return str(url).rstrip("/") if url else ""
 
 
 def build_env_values(
@@ -469,6 +481,7 @@ def main(argv: list[str]) -> int:
 
     if existing:
         service_id = str(existing["id"])
+        url = str(_details_url(existing) or f"https://{name}.onrender.com")
         print(f"updating existing service {name} ({service_id})")
         api.set_env_vars(service_id, payload["envVars"])  # type: ignore[arg-type]
         deploy_id = api.deploy(service_id)
@@ -477,10 +490,14 @@ def main(argv: list[str]) -> int:
         created = api.create_service(payload)
         service = created["service"]  # type: ignore[index]
         service_id = str(service["id"])
+        # The onrender.com hostname can differ from the service name when the
+        # name is taken, so always use the URL Render reports.
+        url = str(_details_url(service) or f"https://{name}.onrender.com")
         deploy_id = str(created.get("deployId") or "")  # type: ignore[union-attr]
+        if args.wait and not deploy_id:
+            deploy_id = api.latest_deploy(service_id)
         print(f"created {service_id} (deploy {deploy_id or 'pending'})")
 
-    url = f"https://{name}.onrender.com"
     if args.wait and deploy_id:
         print(f"following deploy {deploy_id}")
         status = "created"

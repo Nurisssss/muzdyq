@@ -40,7 +40,7 @@ def test_blueprint_is_parsed_like_the_dashboard_would() -> None:
     entries = {entry["key"]: entry for entry in blueprint["env_vars"]}
 
     assert blueprint["name"] == "muzdyq-api"
-    assert blueprint["region"] == "frankfurt"
+    assert blueprint["region"] == "singapore"
     assert blueprint["plan"] == "free"
     assert blueprint["dockerfile_path"] == "./backend/Dockerfile"
     assert blueprint["docker_context"] == "./backend"
@@ -69,7 +69,7 @@ def test_payload_keeps_generated_secrets_and_masks_nothing_in_requests(
 
     details = payload["serviceDetails"]
     assert details["runtime"] == "docker"
-    assert details["region"] == "frankfurt"
+    assert details["region"] == "singapore"
     assert details["envSpecificDetails"]["dockerfilePath"] == "./backend/Dockerfile"
 
     env = {item["key"]: item for item in payload["envVars"]}
