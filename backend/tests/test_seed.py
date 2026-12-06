@@ -60,3 +60,15 @@ def test_bundled_reference_photo_is_used(tmp_path: Path) -> None:
         with Image.open(BytesIO(response.content)) as image:
             assert image.size == (960, 780)
             assert not image.getexif()
+
+
+def test_bundled_reference_replaces_stored_placeholder(tmp_path: Path) -> None:
+    settings = build_settings(tmp_path, seed_demo=False, seed_references=True)
+    with TestClient(create_app(settings)) as client:
+        url = client.get("/api/points/issyk-lake").json()["viewpoints"][0]["reference_photo_url"]
+        real = client.get(url).content
+    # Simulate a deployment that still holds an old synthetic placeholder.
+    key = settings.media_root / "references" / "issyk-lake-v1.jpg"
+    key.write_bytes(b"old placeholder")
+    with TestClient(create_app(settings)) as client:
+        assert client.get(url).content == real

@@ -357,16 +357,19 @@ def seed_database(db: Session, storage: Storage, settings: Settings) -> SeedResu
 
             if settings.seed_references:
                 key = viewpoint.reference_photo or f"references/{viewpoint.id}.jpg"
-                if not storage.exists(key):
-                    from .services.images import _encode_jpeg, _resize_long_edge
+                from .services.images import _encode_jpeg, _resize_long_edge
 
-                    # Prefer an openly licensed photo shipped in seed/references/.
-                    bundled = settings.seed_path.parent / "references" / f"{viewpoint.id}.jpg"
-                    if bundled.is_file():
-                        with Image.open(bundled) as source:
-                            reference = source.convert("RGB")
-                    else:
-                        reference = render_reference_scene(point, viewpoint)
+                # An openly licensed photo shipped in seed/references/ wins over
+                # the synthetic placeholder, and replaces one stored earlier.
+                bundled = settings.seed_path.parent / "references" / f"{viewpoint.id}.jpg"
+                if bundled.is_file():
+                    with Image.open(bundled) as source:
+                        encoded = _encode_jpeg(_resize_long_edge(source.convert("RGB"), 1600), 84)
+                    if not storage.exists(key) or storage.read(key) != encoded:
+                        storage.save(key, encoded)
+                        result.references += 1
+                elif not storage.exists(key):
+                    reference = render_reference_scene(point, viewpoint)
                     encoded = _encode_jpeg(_resize_long_edge(reference.convert("RGB"), 1600), 84)
                     storage.save(key, encoded)
                     result.references += 1
