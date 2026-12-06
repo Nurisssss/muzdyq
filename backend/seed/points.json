@@ -258,6 +258,111 @@
           }
         }
       ]
+    },
+    {
+      "slug": "bogdanovich-glacier",
+      "type": "glacier",
+      "name_i18n": {
+        "en": "Bogdanovich Glacier",
+        "ru": "Ледник Богдановича",
+        "kk": "Богданович мұздығы"
+      },
+      "description_i18n": {
+        "en": "A glacier south of Talgar Pass, above the Shymbulak resort, named after the geologist Karl Bogdanovich. The reference view is taken from the pass, about 3 km from the ice, and frames the glacier tongue so repeat photos can show changes in snow cover and the ice margin.",
+        "ru": "Ледник к югу от Талгарского перевала, над курортом Шымбулак, названный в честь геолога Карла Богдановича. Контрольный вид снимается с перевала, примерно в 3 км от льда, и охватывает язык ледника, чтобы повторные снимки показывали изменения снежного покрова и края льда.",
+        "kk": "Шымбұлақ курортының үстіндегі Талғар асуының оңтүстігіндегі мұздық, геолог Карл Богданович атымен аталған. Бақылау көрінісі асудан, мұздан шамамен 3 км қашықтықтан түсіріледі және мұздық тілін қамтиды, сондықтан қайталанған суреттер қар жамылғысы мен мұз шетінің өзгерісін көрсетеді."
+      },
+      "lat": 43.0864,
+      "lon": 77.1075,
+      "elevation_m": 3500,
+      "coords_verified": false,
+      "safety_note_i18n": {
+        "en": "Photograph only from Talgar Pass (about 3200 m), reached by the Shymbulak lifts. Do not walk onto the glacier or into the Oktyabrskaya ice cave: there are hidden crevasses and falling ice. Check that the lifts are running before you go, because walking down is long and steep. Altitude and sudden storms can be dangerous, and in winter the slopes are avalanche terrain.",
+        "ru": "Фотографируйте только с Талгарского перевала (около 3200 м), куда ведут подъёмники Шымбулака. Не выходите на ледник и не заходите в ледяную Октябрьскую пещеру: там скрытые трещины и падающий лёд. Перед поездкой проверьте, работают ли подъёмники: спуск пешком долгий и крутой. Высота и внезапная непогода опасны, а зимой склоны лавиноопасны.",
+        "kk": "Тек Шымбұлақ көтергіштері жеткізетін Талғар асуынан (шамамен 3200 м) суретке түсіріңіз. Мұздыққа шықпаңыз және Октябрь мұз үңгіріне кірмеңіз: онда жасырын жарықтар бар және мұз құлайды. Барар алдында көтергіштердің жұмыс істейтінін тексеріңіз, себебі жаяу түсу ұзақ әрі тік. Биіктік пен кенеттен келетін дауыл қауіпті, ал қыста беткейлер көшкін қаупі бар аймақ."
+      },
+      "viewpoints": [
+        {
+          "id": "bogdanovich-glacier-v1",
+          "heading_deg": 187,
+          "reference_photo": "references/bogdanovich-glacier-v1.jpg",
+          "note_i18n": {
+            "en": "Stand at the marked area of Talgar Pass next to the upper lift station, facing south. Keep the glacier tongue in the centre of the frame and the ridge line level.",
+            "ru": "Встаньте на обозначенной площадке Талгарского перевала у верхней станции подъёмника, лицом на юг. Держите язык ледника в центре кадра, а линию хребта — ровно.",
+            "kk": "Талғар асуындағы жоғарғы көтергіш бекетінің жанындағы белгіленген алаңда оңтүстікке қарап тұрыңыз. Мұздық тілін кадрдың ортасында, жотаның сызығын тегіс ұстаңыз."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "butakovka-waterfall",
+      "type": "water",
+      "name_i18n": {
+        "en": "Butakovka Waterfall",
+        "ru": "Бутаковский водопад",
+        "kk": "Бутаков сарқырамасы"
+      },
+      "description_i18n": {
+        "en": "The lower Butakovka waterfall, about 30 m high, is fed by snowmelt in the Butakovka gorge east of Medeu. It runs strongest in May and June and freezes into an ice column in winter, so repeat photos show the seasonal flow cycle at a low, easy-to-reach site.",
+        "ru": "Нижний Бутаковский водопад высотой около 30 м питается талыми водами в Бутаковском ущелье к востоку от Медеу. Он наиболее полноводен в мае–июне, а зимой замерзает в ледяной столб, поэтому повторные снимки показывают сезонный цикл стока на невысоком и доступном месте.",
+        "kk": "Биіктігі шамамен 30 м төменгі Бутаков сарқырамасы Медеудің шығысындағы Бутаков шатқалындағы қар суымен қоректенеді. Ол мамыр–маусымда ең қатты ағады, ал қыста мұз бағанасына айналады, сондықтан қайталанған суреттер аласа әрі оңай жететін жердегі ағынның маусымдық айналымын көрсетеді."
+      },
+      "lat": 43.1726,
+      "lon": 77.1176,
+      "elevation_m": 1800,
+      "coords_verified": false,
+      "safety_note_i18n": {
+        "en": "Stay on the trail and on the viewing area below the falls. The river crossings and rocks near the falls are slippery, and in winter they are covered in ice. Do not climb the frozen waterfall or stand in the spray zone. After heavy rain or during peak snowmelt the river rises quickly. A national park fee is charged at the eco-post.",
+        "ru": "Оставайтесь на тропе и на смотровой площадке ниже водопада. Переправы через реку и камни у водопада скользкие, а зимой покрыты льдом. Не залезайте на замёрзший водопад и не стойте в зоне брызг. После сильного дождя и в пик таяния снега река быстро поднимается. На экопосту взимается плата за вход в национальный парк.",
+        "kk": "Соқпақта және сарқыраманың астындағы көру алаңында болыңыз. Өзеннен өтетін жерлер мен сарқырама маңындағы тастар тайғақ, ал қыста мұзбен жабылады. Қатқан сарқырамаға өрмелемеңіз және шашыранды аймақта тұрмаңыз. Қатты жаңбырдан кейін немесе қар еріген шақта өзен тез көтеріледі. Экобекетте ұлттық паркке кіру ақысы алынады."
+      },
+      "viewpoints": [
+        {
+          "id": "butakovka-waterfall-v1",
+          "heading_deg": 170,
+          "reference_photo": "references/butakovka-waterfall-v1.jpg",
+          "note_i18n": {
+            "en": "Stand on the trail where the whole lower fall first comes into view, before the rocks get wet. Fit the top and the bottom of the fall in the frame and keep the cliff edge vertical.",
+            "ru": "Встаньте на тропе там, где нижний водопад впервые виден целиком, до мокрых камней. Уместите верх и низ водопада в кадр и держите край скалы вертикально.",
+            "kk": "Төменгі сарқырама алғаш толық көрінетін, тастар әлі дымқыл емес жерде соқпақта тұрыңыз. Сарқыраманың жоғарғы және төменгі бөлігін кадрға сыйғызып, жартас шетін тік ұстаңыз."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "turgen-bear-falls",
+      "type": "water",
+      "name_i18n": {
+        "en": "Bear Falls (Turgen gorge)",
+        "ru": "Медвежий водопад (ущелье Тургень)",
+        "kk": "Аю сарқырамасы (Түрген шатқалы)"
+      },
+      "description_i18n": {
+        "en": "A waterfall about 28–30 m high in the Turgen gorge, roughly 70 km east of Almaty in the Ile-Alatau National Park. It extends the catalogue to the eastern Ile Alatau, and a fixed view from the end of the short maintained trail records how the flow and ice change through the year.",
+        "ru": "Водопад высотой около 28–30 м в ущелье Тургень, примерно в 70 км к востоку от Алматы, в Иле-Алатауском национальном парке. Он расширяет каталог на восточную часть Иле Алатау, а фиксированный вид с конца короткой обустроенной тропы фиксирует изменения стока и льда в течение года.",
+        "kk": "Алматыдан шығысқа қарай шамамен 70 км жерде, Іле Алатауы ұлттық паркіндегі Түрген шатқалындағы биіктігі шамамен 28–30 м сарқырама. Ол каталогты Іле Алатауының шығыс бөлігіне кеңейтеді, ал қысқа абаттандырылған соқпақтың соңындағы тұрақты көрініс жыл бойы ағын мен мұздың өзгерісін тіркейді."
+      },
+      "lat": 43.2814,
+      "lon": 77.7154,
+      "elevation_m": 1560,
+      "coords_verified": false,
+      "safety_note_i18n": {
+        "en": "Use the maintained trail and bridges from the bridge over the Turgen River; do not climb the wet rocks beside the falls. Spray makes the last section slippery, and it is icy in winter. In May and June the river is high and fast. A national park fee is charged at the entrance to the gorge.",
+        "ru": "Идите по обустроенной тропе и мостикам от моста через реку Тургень; не залезайте на мокрые камни рядом с водопадом. Из-за брызг последний участок скользкий, а зимой обледеневает. В мае и июне река высокая и быстрая. При въезде в ущелье взимается плата национального парка.",
+        "kk": "Түрген өзеніндегі көпірден бастап абаттандырылған соқпақ пен көпірлермен жүріңіз; сарқырама жанындағы дымқыл тастарға өрмелемеңіз. Шашырандыдан соңғы бөлік тайғақ, ал қыста мұз басады. Мамыр мен маусымда өзен терең әрі жылдам. Шатқалға кіреберісте ұлттық парк ақысы алынады."
+      },
+      "viewpoints": [
+        {
+          "id": "turgen-bear-falls-v1",
+          "heading_deg": 180,
+          "reference_photo": "references/turgen-bear-falls-v1.jpg",
+          "note_i18n": {
+            "en": "Stand at the end of the maintained trail, on the viewing spot facing the falls. Fit the whole fall in the frame and keep the cliff edge vertical.",
+            "ru": "Встаньте в конце обустроенной тропы, на смотровом месте напротив водопада. Уместите весь водопад в кадр и держите край скалы вертикально.",
+            "kk": "Абаттандырылған соқпақтың соңында, сарқыраманың қарсысындағы көру орнында тұрыңыз. Сарқыраманы толық кадрға сыйғызып, жартас шетін тік ұстаңыз."
+          }
+        }
+      ]
     }
   ]
 }

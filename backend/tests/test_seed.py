@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+from io import BytesIO
 from pathlib import Path
 
 from fastapi.testclient import TestClient
+from PIL import Image
 
 from app.main import create_app
 
@@ -18,7 +20,7 @@ def test_demo_seed_is_visible_idempotent_and_clearly_labelled(tmp_path: Path) ->
     )
     with TestClient(create_app(settings)) as client:
         points = client.get("/api/points").json()
-        assert len(points) == 7
+        assert len(points) == 10
         assert all(point["photo_count"] == 1 for point in points)
         assert all(point["demo"] is True for point in points)
 
@@ -38,10 +40,23 @@ def test_demo_seed_is_visible_idempotent_and_clearly_labelled(tmp_path: Path) ->
         assert client.get(reference).status_code == 200
 
         export = client.get("/api/export/photos.geojson").json()
-        assert len(export["features"]) == 7
+        assert len(export["features"]) == 10
         assert all(feature["properties"]["is_demo"] for feature in export["features"])
 
     # Restarting the same deployment must not duplicate seed photos.
     with TestClient(create_app(settings)) as client:
         assert client.get("/api/points/tuyuksu-glacier").json()["photo_count"] == 1
-        assert len(client.get("/api/export/photos.json").json()["photos"]) == 7
+        assert len(client.get("/api/export/photos.json").json()["photos"]) == 10
+
+
+def test_bundled_reference_photo_is_used(tmp_path: Path) -> None:
+    settings = build_settings(tmp_path, seed_demo=False, seed_references=True)
+    with TestClient(create_app(settings)) as client:
+        url = client.get("/api/points/butakovka-waterfall").json()["viewpoints"][0][
+            "reference_photo_url"
+        ]
+        response = client.get(url)
+        assert response.status_code == 200
+        with Image.open(BytesIO(response.content)) as image:
+            assert image.size == (960, 780)
+            assert not image.getexif()

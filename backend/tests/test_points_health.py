@@ -12,7 +12,7 @@ def test_health(client: TestClient) -> None:
     assert payload["status"] == "ok"
     assert payload["database"] == "ok"
     assert payload["storage"] == "ok"
-    assert payload["counts"]["points"] == 7
+    assert payload["counts"]["points"] == 10
     assert payload["counts"]["photos"] == 0
 
 
@@ -20,7 +20,7 @@ def test_points_are_seeded_and_hardcoded(client: TestClient) -> None:
     response = client.get("/api/points")
     assert response.status_code == 200
     points = response.json()
-    assert len(points) == 7
+    assert len(points) == 10
     slugs = {point["slug"] for point in points}
     assert {
         "tuyuksu-glacier",
