@@ -16,6 +16,9 @@ export function PointCard({
   const { t } = useTranslation()
   const { locale } = useSettings()
   const name = localized(point.name_i18n, locale, point.slug)
+  // Synthetic demo photos are not worth showing: prefer the real reference photo.
+  const reference = point.viewpoints.find((item) => item.reference_photo_url)?.reference_photo_url
+  const imageUrl = point.demo ? (reference ?? point.latest_thumb_url) : point.latest_thumb_url
 
   return (
     <button
@@ -27,9 +30,9 @@ export function PointCard({
       aria-label={`${name} — ${t('sidebar.photoCount', { count: point.photo_count })}`}
     >
       <div className="relative h-20 w-24 shrink-0 overflow-hidden rounded-xl bg-[var(--mz-surface-2)]">
-        {point.latest_thumb_url ? (
+        {imageUrl ? (
           <img
-            src={point.latest_thumb_url}
+            src={imageUrl}
             alt=""
             loading="lazy"
             className="h-full w-full object-cover"
